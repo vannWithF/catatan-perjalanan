@@ -9,20 +9,18 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
-    public function up(): void
-    {
-        Schema::create('students', function (Blueprint $table) {
-            $table->id();
-            $table->string('nis')->unique();
-            $table->string('nama');
-            $table->date('tanggal_lahir');
-            $table->enum('gender', ['L', 'P']);
-            $table->text('alamat')->nullable();
-            $table->string('email')->unique();
-            $table->timestamps();
+        public function up()
+        {
+            Schema::create('students', function (Blueprint $table) {
+                $table->id();
+                $table->string('name');
+                $table->string('nis')->unique()->nullable();
+                $table->string('class')->nullable();
+                $table->string('email')->nullable();
+                $table->timestamps();
+            });
+        }
 
-        });
-    }
 
     /**
      * Reverse the migrations.

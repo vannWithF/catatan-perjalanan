@@ -3,26 +3,30 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Notifications\Notifiable;
+use Laravel\Sanctum\HasApiTokens;
 
-class Student extends Model
+class Student extends Authenticatable
 {
-    use HasFactory;
-
+    use HasFactory, Notifiable, HasApiTokens;
 
     protected $fillable = [
-        'nis',
-        'nama',
-        'tanggal_lahir',
-        'gender',
-        'alamat',
+        'name',
         'email',
-        'school_class_id'
+        'password',
     ];
 
+    protected $hidden = [
+        'password',
+        'remember_token',
+    ];
 
-    public function schoolClass()
+    protected function casts(): array
     {
-        return $this->belongsTo(SchoolClass::class);
+        return [
+            'email_verified_at' => 'datetime',
+            'password' => 'hashed',
+        ];
     }
 }
